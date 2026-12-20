@@ -47,12 +47,12 @@ export default async function DashboardHome() {
     <div className="flex flex-1 flex-col gap-10">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="text-[10px] uppercase tracking-[0.2em] text-accent">Dashboard</div>
+          <div className="text-[10px] uppercase tracking-[0.2em] text-[#b48cff]">Dashboard</div>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Your sites</h1>
           <p className="mt-1 text-sm text-muted">Add a site, drop the snippet, start sending.</p>
         </div>
         <div className="flex items-stretch gap-2 sm:gap-3">
-          <div className="flex min-w-0 flex-1 items-center justify-around gap-2 rounded-lg border border-border bg-panel/60 px-3 py-2 backdrop-blur sm:flex-initial sm:justify-start sm:gap-5 sm:px-4">
+          <div className="glass flex min-w-0 flex-1 items-center justify-around gap-2 rounded-full px-4 py-2 sm:flex-initial sm:justify-start sm:gap-5 sm:px-5">
             <Stat label="Sites" value={withCounts.length} />
             <Divider />
             <Stat label="Subs" value={totalSubs} />
@@ -96,7 +96,7 @@ export default async function DashboardHome() {
                         <div className="mt-1 truncate text-xs text-muted">{s.origin}</div>
                       </div>
                     </div>
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-black/40 text-muted transition group-hover/card:border-accent/60 group-hover/card:text-white">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-muted transition group-hover/card:border-accent/60 group-hover/card:text-white">
                       <svg
                         viewBox="0 0 20 20"
                         fill="none"
@@ -109,7 +109,7 @@ export default async function DashboardHome() {
                     </div>
                   </Link>
 
-                  <div className="my-4 rounded-lg border border-border/60 bg-black/40 px-3 py-2.5">
+                  <div className="my-4 rounded-xl border border-white/[0.08] bg-black/25 px-3 py-2.5">
                     <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-muted">
                       <span
                         className={
@@ -136,7 +136,7 @@ export default async function DashboardHome() {
                     <MiniStat label="Notifications" value={s.sent} />
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3">
+                  <div className="mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3">
                     <span className="text-[11px] text-muted">
                       Added {timeAgo(new Date(s.createdAt || Date.now()))}
                     </span>
@@ -156,14 +156,14 @@ export default async function DashboardHome() {
 
 function Footer() {
   return (
-    <footer className="mt-auto border-t border-border/60 pt-6 text-xs text-muted">
+    <footer className="mt-auto border-t border-white/10 pt-6 text-xs text-muted">
       <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
         <div className="flex items-center gap-4">
           <Image src="/logo.png" alt="" width={16} height={16} />
           <span>Layla — layla.wtf</span>
           <Link href="/faq" className="hover:text-white">FAQ</Link>
           <Link href="/tos" className="hover:text-white">Terms</Link>
-          <Link href="/about" className="hover:text-white">About</Link>
+          <Link href="/rishab-gautam" className="hover:text-white">About</Link>
         </div>
         <div>
           Built with love by{" "}
@@ -191,7 +191,7 @@ function Stat({ label, value }: { label: string; value: number }) {
 }
 
 function Divider() {
-  return <div className="h-4 w-px bg-border/70" aria-hidden />;
+  return <div className="h-4 w-px bg-white/15" aria-hidden />;
 }
 
 function StatusPill({ ok }: { ok?: boolean }) {
@@ -211,7 +211,7 @@ function StatusPill({ ok }: { ok?: boolean }) {
 
 function MiniStat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-lg border border-border/70 bg-black/30 px-3 py-2">
+    <div className="rounded-xl border border-white/[0.08] bg-black/25 px-3 py-2">
       <div className="text-[10px] uppercase tracking-[0.14em] text-muted">{label}</div>
       <div className="mt-0.5 text-base font-semibold">{value}</div>
     </div>
@@ -220,7 +220,7 @@ function MiniStat({ label, value }: { label: string; value: number }) {
 
 function EmptyState() {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-panel/40 px-6 py-14 text-center">
+    <div className="glass flex flex-col items-center justify-center rounded-2xl px-6 py-14 text-center">
       <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-accent/10 text-accent">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-5 w-5">
           <path d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5" />

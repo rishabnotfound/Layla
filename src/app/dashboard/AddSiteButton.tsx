@@ -8,7 +8,7 @@ export default function AddSiteButton() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="group inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-8px_rgba(93,10,209,0.7)] transition hover:bg-accent-hover"
+        className="glass-accent group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-transform duration-500 [transition-timing-function:cubic-bezier(0.3,1.6,0.4,1)] hover:scale-[1.04] active:scale-[0.97]"
       >
         <svg
           viewBox="0 0 20 20"

@@ -7,7 +7,7 @@ import { GridBackground } from "@/components/ui/GridBackground";
 import AuthTabs from "./AuthTabs";
 
 export const metadata = {
-  title: "Sign in — Layla",
+  title: "Sign in",
   alternates: { canonical: "/auth" },
 };
 

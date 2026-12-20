@@ -11,6 +11,9 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  async redirects() {
+    return [{ source: "/about", destination: "/rishab-gautam", permanent: true }];
+  },
   async headers() {
     return [
       {

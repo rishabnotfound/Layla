@@ -26,7 +26,7 @@ export default function SendTray() {
         onClick={() => setOpen((v) => !v)}
         aria-label="Notification jobs"
         className={
-          "relative inline-flex h-9 w-9 items-center justify-center rounded-lg border transition " +
+          "relative inline-flex h-9 w-9 items-center justify-center rounded-full border transition " +
           (open
             ? "border-accent/60 bg-accent/20 text-accent"
             : active.length > 0
@@ -60,7 +60,7 @@ export default function SendTray() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.12 }}
-            className="fixed inset-x-3 top-[64px] z-50 overflow-hidden rounded-xl border border-white/10 bg-black shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-[380px]"
+            className="glass fixed inset-x-3 top-[72px] z-50 overflow-hidden rounded-2xl bg-[#0d0820]/85 shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-[380px]"
           >
             <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
               <div className="flex items-baseline gap-2">

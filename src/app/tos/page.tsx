@@ -1,8 +1,8 @@
-import Link from "next/link";
 import Image from "next/image";
+import GlassNav from "@/components/ui/GlassNav";
 
 export const metadata = {
-  title: "Terms of Service — Layla",
+  title: "Terms of Service",
   description:
     "Terms of service for Layla web push notifications: acceptable use, origin lock, account responsibility, and data handling.",
   alternates: { canonical: "/tos" },
@@ -12,6 +12,7 @@ export const metadata = {
       "Layla's terms of service: acceptable use, origin lock, and account handling.",
     url: "https://layla.wtf/tos",
     type: "article",
+    images: ["/banner.png"],
   },
 };
 
@@ -89,17 +90,9 @@ export default function TosPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <nav className="border-b border-border/50 bg-black/70 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-          <Link href="/" className="flex items-center gap-2">
-            <Image src="/logo.png" alt="Layla" width={28} height={28} />
-            <span className="text-lg font-semibold tracking-tight">Layla</span>
-          </Link>
-          <Link href="/" className="text-sm text-muted hover:text-white">&larr; Home</Link>
-        </div>
-      </nav>
+      <GlassNav />
 
-      <main className="mx-auto max-w-2xl px-6 py-16">
+      <main className="mx-auto max-w-2xl px-6 pb-16 pt-28">
         <div className="text-[10px] uppercase tracking-[0.2em] text-accent">Legal</div>
         <h1 className="mt-2 text-4xl font-semibold tracking-tight">Terms of Service</h1>
         <p className="mt-3 text-sm text-muted">

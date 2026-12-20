@@ -33,9 +33,9 @@ export default function SiteTabs({
 
   return (
     <div>
-      <div className="sticky top-[57px] z-20 -mx-4 border-b border-white/[0.08] bg-black/80 px-4 backdrop-blur-md sm:-mx-6 sm:px-6">
+      <div className="sticky top-[76px] z-20 flex">
         <LayoutGroup id="site-tabs">
-          <div role="tablist" className="scrollbar-none flex gap-1 overflow-x-auto">
+          <div role="tablist" className="glass scrollbar-none flex max-w-full gap-1 overflow-x-auto rounded-full p-1">
             {TABS.map((t) => {
               const isActive = active === t.id;
               return (
@@ -45,18 +45,18 @@ export default function SiteTabs({
                   aria-selected={isActive}
                   onClick={() => setActive(t.id)}
                   className={
-                    "relative shrink-0 px-3 py-3 text-[13px] font-medium transition-colors " +
-                    (isActive ? "text-white" : "text-white/50 hover:text-white/80")
+                    "relative shrink-0 rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors " +
+                    (isActive ? "text-white" : "text-white/55 hover:text-white/85")
                   }
                 >
-                  {t.label}
                   {isActive && (
                     <motion.span
-                      layoutId="site-tab-underline"
-                      className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-white"
-                      transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                      layoutId="site-tab-pill"
+                      className="absolute inset-0 rounded-full bg-white/[0.14] shadow-[inset_1px_1px_0_rgba(255,255,255,0.35),inset_-1px_-1px_0_rgba(255,255,255,0.08)]"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
+                  <span className="relative">{t.label}</span>
                 </button>
               );
             })}

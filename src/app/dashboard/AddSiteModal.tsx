@@ -104,7 +104,7 @@ export function AddSiteModal({
             exit={{ opacity: 0, y: 30, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 360, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative z-10 flex w-full flex-col overflow-hidden rounded-t-2xl border border-border bg-panel sm:max-w-md sm:rounded-2xl"
+            className="glass relative z-10 flex w-full flex-col overflow-hidden rounded-t-2xl bg-[#0d0820]/85 sm:max-w-md sm:rounded-2xl"
           >
             <div className="flex justify-center pt-2.5 sm:hidden">
               <div className="h-1 w-9 rounded-full bg-border" />

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
+import GlassNav from "@/components/ui/GlassNav";
 
 export const metadata = {
-  title: "FAQ — Layla",
+  title: "FAQ",
   description:
     "Answers to common web-push questions: Brave, iOS, Safari icons, private mode, service workers, subscribers, delivery, and account recovery.",
   alternates: { canonical: "/faq" },
@@ -12,6 +13,7 @@ export const metadata = {
       "Common web-push questions answered: browser quirks, setup, delivery, and account.",
     url: "https://layla.wtf/faq",
     type: "article",
+    images: ["/banner.png"],
   },
 };
 
@@ -158,24 +160,9 @@ export default function FaqPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <nav className="sticky top-0 z-30 border-b border-white/[0.06] bg-black/70 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-          <Link href="/" className="flex items-center gap-2">
-            <Image src="/logo.png" alt="Layla" width={28} height={28} />
-            <span className="text-lg font-semibold tracking-tight">
-              Layla<span className="text-accent">.</span>
-            </span>
-          </Link>
-          <Link
-            href="/dashboard"
-            className="text-sm text-muted transition hover:text-white"
-          >
-            &larr; Dashboard
-          </Link>
-        </div>
-      </nav>
+      <GlassNav />
 
-      <main className="mx-auto max-w-3xl px-6 pb-24 pt-16 sm:pt-20">
+      <main className="mx-auto max-w-3xl px-6 pb-24 pt-28 sm:pt-32">
         <div className="text-[10px] uppercase tracking-[0.25em] text-accent">Help center</div>
         <h1 className="mt-3 text-5xl font-semibold tracking-tight sm:text-6xl">
           Frequently asked <span className="text-muted">questions</span>

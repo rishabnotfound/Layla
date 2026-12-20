@@ -32,7 +32,7 @@ export default function NotificationPreview({
   const [os, setOs] = useState<OS>("macos");
 
   return (
-    <div className="flex flex-col rounded-xl border border-border bg-panel">
+    <div className="glass flex flex-col rounded-2xl">
       <div className="flex items-center justify-between border-b border-border/60 px-4 py-3">
         <div>
           <div className="text-[10px] uppercase tracking-[0.18em] text-accent">Preview</div>

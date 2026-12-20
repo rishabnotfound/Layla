@@ -108,6 +108,7 @@ const jsonLd = {
       name: "Layla",
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`,
+      founder: { "@id": `${SITE_URL}/#rishab` },
     },
     {
       "@type": "WebSite",
@@ -143,14 +144,13 @@ const jsonLd = {
       familyName: "Gautam",
       alternateName: ["rishabnotfound", "Rishab Delhi"],
       url: "https://www.rishab.cv/",
-      mainEntityOfPage: `${SITE_URL}/about`,
-      jobTitle: "Co-Founder & DevOps Engineer",
+      mainEntityOfPage: `${SITE_URL}/rishab-gautam`,
+      jobTitle: "Founder & Developer",
       birthDate: "2007-01-22",
-      worksFor: {
-        "@type": "Organization",
-        name: "Nept Cloud",
-        url: "https://nept.cloud",
-      },
+      worksFor: [
+        { "@id": `${SITE_URL}/#org` },
+        { "@type": "Organization", name: "Nept Cloud", url: "https://nept.cloud" },
+      ],
       nationality: { "@type": "Country", name: "India" },
       address: {
         "@type": "PostalAddress",
@@ -161,6 +161,7 @@ const jsonLd = {
         "https://www.rishab.cv/",
         "https://nept.cloud/rishab-gautam",
         "https://github.com/rishabnotfound",
+        "https://www.linkedin.com/in/rishabnotfound/",
       ],
     },
   ],

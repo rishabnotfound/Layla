@@ -49,6 +49,14 @@ textarea:focus {
 .card {
   @apply rounded-xl border border-border bg-panel p-6;
 }
+.glass {
+  @apply border border-white/10 bg-[#0d0820]/55 backdrop-blur-xl backdrop-saturate-150;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.14), inset -1px -1px 0 rgba(255, 255, 255, 0.04), 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+.glass-accent {
+  @apply border border-white/20 bg-gradient-to-br from-[#a373ff]/70 via-accent/50 to-accent/70 text-white backdrop-blur-xl;
+  box-shadow: inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.45), inset -1px -1px 0 rgba(255, 255, 255, 0.12), 0 0 30px -8px rgba(93, 10, 209, 0.7);
+}
 .field {
   @apply w-full rounded-md border border-border bg-black px-3 py-2 text-sm;
 }

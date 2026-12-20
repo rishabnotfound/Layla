@@ -49,7 +49,7 @@ export function HoverCard({
     <As
       data-hover-card
       className={cn(
-        "group/card relative overflow-hidden rounded-xl bg-white/[0.04] transition",
+        "group/card relative overflow-hidden rounded-2xl bg-white/[0.06] transition",
         "before:pointer-events-none before:absolute before:inset-0 before:z-[3] before:rounded-[inherit] before:opacity-0 before:transition-opacity before:duration-500 before:content-['']",
         "before:[background:radial-gradient(600px_circle_at_var(--mouse-x)_var(--mouse-y),rgba(93,10,209,0.18),transparent_40%)]",
         "hover:before:opacity-100",
@@ -61,7 +61,7 @@ export function HoverCard({
         aria-hidden
         className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] opacity-0 transition-opacity duration-500 [background:radial-gradient(600px_circle_at_var(--mouse-x)_var(--mouse-y),rgba(93,10,209,0.55),transparent_40%)] group-hover/cards:opacity-100"
       />
-      <div className="relative z-[2] m-px h-[calc(100%-2px)] w-[calc(100%-2px)] rounded-[inherit] border border-white/10 bg-panel">
+      <div className="relative z-[2] m-px h-[calc(100%-2px)] w-[calc(100%-2px)] rounded-[inherit] border border-white/10 bg-[#0d0820]/60 shadow-[inset_1px_1px_0_rgba(255,255,255,0.14)] backdrop-blur-xl">
         {children}
       </div>
     </As>

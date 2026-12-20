@@ -55,7 +55,7 @@ export default function CopyCodeButton() {
         type="button"
         onClick={() => setOpen(true)}
         title="Show my login code"
-        className="group inline-flex items-center gap-1.5 rounded-lg border border-border bg-panel/60 px-3 py-1.5 text-sm font-medium text-muted transition hover:border-accent/60 hover:bg-accent/10 hover:text-white"
+        className="group inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-3 text-[13px] font-medium text-white/70 transition hover:border-white/25 hover:bg-white/[0.12] hover:text-white"
       >
         <svg
           viewBox="0 0 20 20"
@@ -77,7 +77,7 @@ export default function CopyCodeButton() {
               className="absolute inset-0 bg-black/70 backdrop-blur-sm"
               onClick={() => setOpen(false)}
             />
-            <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-panel shadow-[0_20px_80px_-10px_rgba(0,0,0,0.9)]">
+            <div className="glass relative w-full max-w-md overflow-hidden rounded-2xl bg-[#0d0820]/85 shadow-[0_20px_80px_-10px_rgba(0,0,0,0.9)]">
               <span
                 aria-hidden
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"
