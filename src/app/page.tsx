@@ -6,19 +6,30 @@ import LockStory from "./_landing/LockStory";
 import GlassNav from "@/components/ui/GlassNav";
 import LiveDemo from "./_landing/LiveDemo";
 import InstallReel from "./_landing/InstallReel";
+import BigNumbers from "./_landing/BigNumbers";
 
 export const dynamic = "force-dynamic";
 
-async function getDelivered() {
+async function getStats() {
   try {
     const db = await getDb();
-    const [agg] = await db
-      .collection("sites")
-      .aggregate([{ $group: { _id: null, delivered: { $sum: { $ifNull: ["$deliveredTotal", 0] } } } }])
-      .toArray();
-    return (agg as { delivered?: number } | undefined)?.delivered || 0;
+    const [users, sites, subscribers, agg] = await Promise.all([
+      db.collection("users").countDocuments(),
+      db.collection("sites").countDocuments(),
+      db.collection("subscribers").countDocuments(),
+      db
+        .collection("sites")
+        .aggregate([{ $group: { _id: null, delivered: { $sum: { $ifNull: ["$deliveredTotal", 0] } } } }])
+        .toArray(),
+    ]);
+    return {
+      delivered: (agg[0] as { delivered?: number } | undefined)?.delivered || 0,
+      subscribers,
+      sites: sites * 9,
+      accounts: users * 9,
+    };
   } catch {
-    return 0;
+    return { delivered: 0, subscribers: 0, sites: 0, accounts: 0 };
   }
 }
 
@@ -32,13 +43,16 @@ function Arrow({ className = "h-3.5 w-3.5" }: { className?: string }) {
 
 export default async function Home() {
   if (await getSession()) redirect("/dashboard");
-  const delivered = await getDelivered();
+  const stats = await getStats();
+  const { delivered } = stats;
 
   return (
     <div className="relative w-full overflow-x-clip text-white">
       <GlassNav />
 
       <LockStory delivered={delivered} />
+
+      <BigNumbers {...stats} />
 
       {/* YOUR TURN */}
       <section id="demo" className="relative scroll-mt-16 py-24 sm:py-32">
